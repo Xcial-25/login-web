@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>登录 · 门庭</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main class="layout">
+    <section class="account" aria-label="账户中心">
+      <header class="brand">
+        <span class="brand-icon" aria-hidden="true"></span>
+        <span>门庭</span>
+      </header>
+
+      <div class="content">
+        <section id="guest" aria-labelledby="form-heading">
+          <h1 id="form-heading" tabindex="-1">欢迎回来</h1>
+          <p class="intro" id="intro">使用邮箱和密码登录你的账户。</p>
+          <form id="auth-form" method="post" action="/api/login" novalidate>
+            <div class="field">
+              <label for="email">邮箱地址</label>
+              <input id="email" name="email" type="email" placeholder="name@example.com" autocomplete="username" autocapitalize="none" spellcheck="false" aria-errormessage="feedback" required>
+            </div>
+            <div class="field">
+              <label for="password">密码</label>
+              <div class="password-field">
+                <input id="password" name="password" type="password" placeholder="输入密码" autocomplete="current-password" aria-errormessage="feedback" required>
+                <button class="visibility" id="visibility" type="button" aria-label="显示密码" aria-pressed="false" title="显示密码"><span class="eye" aria-hidden="true"></span></button>
+              </div>
+              <p class="hint" id="password-hint" hidden>请使用 8 至 128 个字符。</p>
+            </div>
+            <button class="primary" id="submit" type="submit">登录</button>
+          </form>
+          <p class="switch"><span id="switch-prompt">还没有账户？</span> <button class="link" id="switch-mode" type="button">注册账户</button></p>
+        </section>
+
+        <section id="member" aria-labelledby="member-heading" hidden>
+          <h1 id="member-heading" tabindex="-1">已登录</h1>
+          <p class="intro">你正在使用以下账户。</p>
+          <dl class="identity">
+            <dt>邮箱地址</dt>
+            <dd id="member-email"></dd>
+          </dl>
+          <button class="primary" type="button" id="logout">退出登录</button>
+        </section>
+        <p id="feedback" class="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+        <noscript><p class="feedback">请在浏览器中启用 JavaScript 以使用账户功能。</p></noscript>
+      </div>
+    </section>
+
+    <div class="art" aria-hidden="true">
+      <div class="sun"></div>
+      <div class="sculpture">
+        <div class="shadow"></div>
+        <div class="arch-depth"></div>
+        <div class="arch-face"><div class="passage"><div class="light"></div></div></div>
+        <div class="steps">
+          <i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

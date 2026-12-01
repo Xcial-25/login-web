@@ -1,0 +1,245 @@
+:root {
+  color-scheme: light;
+  font-family: "DM Sans", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  color: #1b322b;
+  background: #fbfaf6;
+  --forest: #225545;
+  --muted: #576760;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: wait; opacity: .7; }
+button:focus-visible, input:focus-visible {
+  outline: 3px solid #3d806c;
+  outline-offset: 3px;
+}
+
+.layout {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 1.25rem;
+  gap: 1.25rem;
+}
+.account {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1rem, 2vw, 2rem) clamp(1.5rem, 5vw, 6.5rem);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+.brand-icon {
+  position: relative;
+  width: 1.8rem;
+  height: 1.95rem;
+  display: inline-block;
+  border: .32rem solid var(--forest);
+  border-bottom: 0;
+  border-radius: 1rem 1rem 0 0;
+}
+.brand-icon::after {
+  content: "";
+  position: absolute;
+  inset: .22rem .22rem 0;
+  border: .14rem solid var(--forest);
+  border-bottom: 0;
+  border-radius: .6rem .6rem 0 0;
+}
+.content { width: min(100%, 24.5rem); margin: auto; padding: 4.5rem 0; }
+h1 {
+  margin: 0;
+  font-size: clamp(2.25rem, 3.5vw, 3.35rem);
+  line-height: 1.24;
+  letter-spacing: -.045em;
+  font-weight: 650;
+}
+h1:focus { outline: none; }
+.intro { color: var(--muted); margin: .9rem 0 2.4rem; line-height: 1.65; }
+.field + .field { margin-top: 1.3rem; }
+.field label, .identity dt { display: block; font-size: .9rem; font-weight: 600; }
+.field input {
+  width: 100%;
+  height: 3.2rem;
+  padding: 0 .95rem;
+  border: 1px solid #b9c4b9;
+  border-radius: .55rem;
+  background: #fffefa;
+  color: inherit;
+}
+.field > input, .password-field { margin-top: .5rem; }
+.field input::placeholder { color: #738077; opacity: 1; }
+.field input[aria-invalid="true"] { border-color: #a13c2f; }
+.password-field { position: relative; }
+.password-field input { padding-right: 3.1rem; }
+.visibility {
+  position: absolute;
+  right: .2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  background: none;
+  border: 0;
+  border-radius: .4rem;
+  color: var(--muted);
+}
+.visibility:hover { color: var(--forest); background: #eef1e8; }
+.eye {
+  display: block;
+  position: relative;
+  width: 1rem;
+  height: 1rem;
+  border: 1.5px solid currentColor;
+  border-radius: 72% 12%;
+  transform: rotate(45deg);
+}
+.eye::before {
+  content: "";
+  position: absolute;
+  inset: .24rem;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+.visibility[aria-pressed="true"] .eye::after {
+  content: "";
+  position: absolute;
+  top: -.31rem;
+  bottom: -.31rem;
+  left: 50%;
+  border-left: 1.5px solid currentColor;
+  box-shadow: 1px 0 #fffefa;
+}
+.primary {
+  display: block;
+  margin-top: 1.8rem;
+  padding: .85rem 1rem;
+  width: 100%;
+  min-height: 3.2rem;
+  border: 0;
+  border-radius: .55rem;
+  color: white;
+  background: var(--forest);
+  font-weight: 600;
+}
+.primary:hover { background: #183f33; }
+.switch { color: var(--muted); font-size: .93rem; text-align: center; margin: 1.3rem 0 0; }
+.link { color: var(--forest); font-weight: 650; background: none; border: 0; padding: .35rem .12rem; }
+.link:hover { text-decoration: underline; text-underline-offset: .2em; }
+.hint, .feedback { font-size: .9rem; line-height: 1.6; }
+.hint { color: var(--muted); margin: .4rem 0 0; }
+.feedback { margin: 1rem 0 0; color: #96382d; }
+.feedback:empty { margin: 0; }
+.feedback.success { color: var(--forest); }
+.identity { background: #eff2e9; padding: 1.1rem 1.25rem; border-radius: .55rem; }
+.identity dt { color: var(--muted); }
+.identity dd { margin: .45rem 0 0; overflow-wrap: anywhere; }
+
+/* An arched doorway, built from the same shape as the wordmark. */
+.art {
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  min-height: 33rem;
+  border-radius: 1.25rem;
+  background: linear-gradient(115deg, transparent 14%, #f7f4d630 62%, transparent),
+    linear-gradient(180deg, #9ebfb1, #dbe6c9 65%, #c1d4b8 65.2%, #a4bfa7);
+}
+.sun {
+  position: absolute;
+  width: 26%;
+  aspect-ratio: 1;
+  right: 10%;
+  top: 13%;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #fff6cc, #e9e8bb);
+}
+.sculpture {
+  position: absolute;
+  top: 55%;
+  left: 48%;
+  transform: translate(-50%, -50%);
+  width: min(91%, 38rem);
+  aspect-ratio: 1;
+}
+.shadow {
+  position: absolute;
+  inset: 65% -17% 4% 5%;
+  background: linear-gradient(150deg, #365f50a8, #7a9d8140 75%, transparent);
+  clip-path: polygon(26% 18%, 66% 12%, 94% 37%, 32% 98%, 0% 72%);
+}
+.arch-face, .arch-depth, .passage, .light {
+  position: absolute;
+  border-radius: 50% 50% 0 0 / 38% 38% 0 0;
+}
+.arch-face, .arch-depth {
+  width: 49%;
+  height: 66%;
+  top: 12%;
+  left: 25%;
+  transform: skewY(-9deg);
+}
+.arch-depth {
+  left: 29%;
+  top: 14%;
+  background: linear-gradient(105deg, #91b19a, #396957 80%);
+}
+.arch-face { background: linear-gradient(115deg, #f1f0cb, #bbd3b6 65%, #b0c9ad); }
+.passage {
+  overflow: hidden;
+  inset: 13% 16% 0;
+  background: linear-gradient(100deg, #3a6655, #769a81);
+}
+.light {
+  width: 101%;
+  height: 100%;
+  top: 4%;
+  left: 10%;
+  background: linear-gradient(180deg, #bad2bc, #e5ebce 76%, #b4c9ab 76.3%, #91b197);
+}
+.steps {
+  position: absolute;
+  top: 77%;
+  left: 33%;
+  width: 37%;
+  height: 17%;
+  transform: skewY(-9deg);
+}
+.steps i {
+  display: block;
+  position: relative;
+  height: 25%;
+  left: calc(var(--step) * -6.5%);
+  clip-path: polygon(7% 0, 100% 0, 100% 42%, 93% 100%, 0 100%, 0 58%);
+  background: linear-gradient(to bottom, #d4dfbe 57%, #97b299 58%);
+}
+.steps i::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 93%;
+  background: #779a81;
+  clip-path: polygon(100% 0, 100% 50%, 0 100%, 0 58%);
+}
+.steps i:nth-child(1) { --step: 0; }
+.steps i:nth-child(2) { --step: 1; }
+.steps i:nth-child(3) { --step: 2; }
+.steps i:nth-child(4) { --step: 3; }
+
+@media (max-width: 46rem) {
+  .layout { grid-template-columns: 1fr; padding: 0; gap: 0; }
+  .account { padding: 1.65rem clamp(1.35rem, 7vw, 4rem); }
+  .art { display: none; }
+  .content { padding: 3.5rem 0; }
+}
