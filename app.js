@@ -9,6 +9,10 @@ const submit = byId("submit");
 const switchMode = byId("switch-mode");
 const logout = byId("logout");
 const feedback = byId("feedback");
+const nicknameField = byId("nickname-field");
+const nickname = byId("nickname");
+const nicknameHint = byId("nickname-hint");
+const memberNickname = byId("member-nickname");
 let registering = false;
 let pending = false;
 let revision = 0;
@@ -32,6 +36,7 @@ function setPending(value) {
     button.disabled = value;
   }
   email.readOnly = value;
+  nickname.readOnly = value;
   password.readOnly = value;
   form.setAttribute("aria-busy", String(value));
   submit.textContent = registering ? (value ? "正在注册…" : "注册") : (value ? "正在登录…" : "登录");
@@ -46,7 +51,7 @@ function showForm(register, moveFocus = true) {
   form.action = register ? "/api/register" : "/api/login";
   document.title = register ? "注册 · 门庭" : "登录 · 门庭";
   byId("form-heading").textContent = register ? "创建账户" : "欢迎回来";
-  byId("intro").textContent = register ? "填写邮箱并设置密码，即可完成注册。" : "使用邮箱和密码登录你的账户。";
+  byId("intro").textContent = register ? "填写邮箱、昵称（选填）并设置密码，即可完成注册。" : "使用邮箱和密码登录你的账户。";
   byId("switch-prompt").textContent = register ? "已经有账户？" : "还没有账户？";
   switchMode.textContent = register ? "去登录" : "注册账户";
   submit.textContent = register ? "注册" : "登录";
@@ -58,18 +63,29 @@ function showForm(register, moveFocus = true) {
   else password.removeAttribute("aria-describedby");
   email.removeAttribute("aria-invalid");
   password.removeAttribute("aria-invalid");
+  nicknameField.hidden = !register;
+  nicknameHint.hidden = !register;
+  nickname.value = "";
+  nickname.removeAttribute("aria-invalid");
+  memberNickname.textContent = "";
+  if (register) nickname.setAttribute("aria-describedby", "nickname-hint");
+  else nickname.removeAttribute("aria-describedby");
   showPassword(false);
   message();
   if (moveFocus) byId("form-heading").focus();
 }
 
 function showMember(data, moveFocus) {
-  if (typeof data?.user?.email !== "string" || !data.user.email) {
+  const address = data?.user?.email;
+  if (typeof address !== "string" || !address) {
     throw new Error("未能读取账户信息，请刷新页面重试。");
   }
+  const stored = data.user.nickname;
+  const display = typeof stored === "string" && stored.trim() ? stored : address.split("@")[0];
   form.reset();
   showPassword(false);
-  byId("member-email").textContent = data.user.email;
+  memberNickname.textContent = display;
+  byId("member-email").textContent = address;
   byId("guest").hidden = true;
   byId("member").hidden = false;
   document.title = "我的账户 · 门庭";
@@ -131,11 +147,16 @@ form.addEventListener("submit", async (event) => {
   if (registering) {
     const length = Array.from(password.value).length;
     if (length < 8 || length > 128) return invalid(password, "密码长度须为 8 至 128 个字符。");
+    nickname.value = nickname.value.trim();
+    if (Array.from(nickname.value).length > 32) return invalid(nickname, "昵称不能超过 32 个字符。");
   }
   message();
   setPending(true);
   try {
-    const data = await request(form.action, { email: email.value, password: password.value });
+    const body = registering
+      ? { email: email.value, password: password.value, nickname: nickname.value }
+      : { email: email.value, password: password.value };
+    const data = await request(form.action, body);
     showMember(data, true);
   } catch (error) {
     message(error.message);
