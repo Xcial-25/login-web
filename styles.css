@@ -146,6 +146,7 @@ h1:focus { outline: none; }
 .identity { background: #eff2e9; padding: 1.1rem 1.25rem; border-radius: .55rem; }
 .identity dt { color: var(--muted); }
 .identity dd { margin: .45rem 0 0; overflow-wrap: anywhere; }
+.identity-row:not([hidden]) + dt { margin-top: .9rem; }
 
 /* An arched doorway, built from the same shape as the wordmark. */
 .art {

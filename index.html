@@ -25,6 +25,11 @@
               <label for="email">邮箱地址</label>
               <input id="email" name="email" type="email" placeholder="name@example.com" autocomplete="username" autocapitalize="none" spellcheck="false" aria-errormessage="feedback" required>
             </div>
+            <div class="field" id="nickname-field" hidden>
+              <label for="nickname">昵称（选填）</label>
+              <input id="nickname" name="nickname" type="text" placeholder="不填则使用邮箱前缀" autocomplete="nickname" spellcheck="false" aria-errormessage="feedback" aria-describedby="nickname-hint">
+              <p class="hint" id="nickname-hint">最多 32 个字符，留空将使用邮箱 @ 前缀。</p>
+            </div>
             <div class="field">
               <label for="password">密码</label>
               <div class="password-field">
@@ -42,6 +47,10 @@
           <h1 id="member-heading" tabindex="-1">已登录</h1>
           <p class="intro">你正在使用以下账户。</p>
           <dl class="identity">
+            <div class="identity-row" id="member-nickname-row" hidden>
+              <dt>昵称</dt>
+              <dd id="member-nickname"></dd>
+            </div>
             <dt>邮箱地址</dt>
             <dd id="member-email"></dd>
           </dl>

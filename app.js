@@ -9,6 +9,13 @@ const submit = byId("submit");
 const switchMode = byId("switch-mode");
 const logout = byId("logout");
 const feedback = byId("feedback");
+const nickname = byId("nickname");
+const nicknameField = byId("nickname-field");
+const nicknameHint = byId("nickname-hint");
+const memberHeading = byId("member-heading");
+const memberNicknameRow = byId("member-nickname-row");
+const memberNickname = byId("member-nickname");
+const NICKNAME_MAX = 32;
 let registering = false;
 let pending = false;
 let revision = 0;
@@ -26,12 +33,18 @@ function showPassword(show) {
   visibility.title = label;
 }
 
+function resetNicknameField() {
+  nickname.value = "";
+  nickname.removeAttribute("aria-invalid");
+}
+
 function setPending(value) {
   pending = value;
   for (const button of [submit, switchMode, visibility, logout]) {
     button.disabled = value;
   }
   email.readOnly = value;
+  nickname.readOnly = value;
   password.readOnly = value;
   form.setAttribute("aria-busy", String(value));
   submit.textContent = registering ? (value ? "正在注册…" : "注册") : (value ? "正在登录…" : "登录");
@@ -43,6 +56,9 @@ function showForm(register, moveFocus = true) {
   byId("guest").hidden = false;
   byId("member").hidden = true;
   byId("member-email").textContent = "";
+  memberNickname.textContent = "";
+  memberNicknameRow.hidden = true;
+  memberHeading.textContent = "已登录";
   form.action = register ? "/api/register" : "/api/login";
   document.title = register ? "注册 · 门庭" : "登录 · 门庭";
   byId("form-heading").textContent = register ? "创建账户" : "欢迎回来";
@@ -56,6 +72,10 @@ function showForm(register, moveFocus = true) {
   byId("password-hint").hidden = !register;
   if (register) password.setAttribute("aria-describedby", "password-hint");
   else password.removeAttribute("aria-describedby");
+  nicknameField.hidden = !register;
+  nicknameHint.hidden = !register;
+  nickname.autocomplete = "nickname";
+  resetNicknameField();
   email.removeAttribute("aria-invalid");
   password.removeAttribute("aria-invalid");
   showPassword(false);
@@ -69,12 +89,16 @@ function showMember(data, moveFocus) {
   }
   form.reset();
   showPassword(false);
+  const nic = typeof data.user.nickname === "string" ? data.user.nickname.trim() : "";
+  memberNickname.textContent = nic;
+  memberNicknameRow.hidden = !nic;
+  memberHeading.textContent = nic ? `你好，${nic}` : "已登录";
   byId("member-email").textContent = data.user.email;
   byId("guest").hidden = true;
   byId("member").hidden = false;
   document.title = "我的账户 · 门庭";
   message();
-  if (moveFocus) byId("member-heading").focus();
+  if (moveFocus) memberHeading.focus();
 }
 
 async function request(path, body, allowSignedOut = false) {
@@ -131,11 +155,16 @@ form.addEventListener("submit", async (event) => {
   if (registering) {
     const length = Array.from(password.value).length;
     if (length < 8 || length > 128) return invalid(password, "密码长度须为 8 至 128 个字符。");
+    const chosen = nickname.value.trim();
+    if (Array.from(chosen).length > NICKNAME_MAX) return invalid(nickname, "昵称最多 32 个字符。");
   }
   message();
   setPending(true);
   try {
-    const data = await request(form.action, { email: email.value, password: password.value });
+    const body = registering
+      ? { email: email.value, password: password.value, nickname: nickname.value.trim() }
+      : { email: email.value, password: password.value };
+    const data = await request(form.action, body);
     showMember(data, true);
   } catch (error) {
     message(error.message);
